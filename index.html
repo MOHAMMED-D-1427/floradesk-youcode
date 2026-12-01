@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/a034b0a078.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="css/output.css">
+    <script type="module" src="js/app.js" defer></script>
+    
+
+    <title>FloraDesk - Home</title>
+</head>
+<body class="bg-[#ededed]">
+    <header class="bg-[#ededede8] border-b-2 border-[#029a02]  px-[3%] fixed w-full top-0 z-10">
+        <!-- <div>Flora Desk</div> -->
+         <img src="./assets/logo.png" alt="website logo" class="w-21.25 h-14.5">
+      
+    </header>
+    <!-- ============ -->
+<!-- "id": "plt-117",
+      "name": "Trumpet Vine",
+      "scientificName": "Campsis radicans",
+      "category": "Ornamental plant",
+      "exposition": "Full sun",
+      "watering": "Moderate",
+      "quantity": 19,
+      "price": 168,
+      "image" -->
+    <main class="mt-20">
+        <!-- ============================ Statistics -->
+
+
+        <div id="statistics">
+            <h2 class="self-start text-[17px] font-bold text-[#029a02]">Good <span class="bg-[#029a02] text-white">Year!</span></h2>
+            <div class="plants-num text-[25px]">
+                <div>
+                    <i class="fa-solid fa-leaf"></i>
+                    <span>35</span>
+                </div>
+                <span class="text-[12px] block">Plants Total</span>
+            </div>
+            <div class="plants-num text-[25px]">
+                <div>
+                    <i class="fa-solid fas fa-boxes"></i>
+                    <span>432</span>
+                </div>
+                <span class="text-[12px] block">Global quntity</span>
+            </div>
+            <div class="total-value text-[25px] ">
+                <div>
+                    <i class="fas fas fa-money-bill-wave"></i>
+                    <span>1200</span>DH
+                </div>
+                <span class="text-[12px] block">Total Inventory Value</span>
+            </div>
+        </div>
+        <!-- ============================ Weather Forcast -->
+         <section class="bg-[#029a02] h-50 w-full text-white flex flex-col justify-around items-center my-5">
+            <input placeholder="Search a city" class="focus:outline-none focus:border-green-400 border-b-2 border-white w-50">
+
+            <!-- <div> -->
+                <div class="flex justify-around items-baseline">
+                    <div class="text-[55px] font-bold">Safi <span class="text-[30px]">35<i class="fas fa-temperature-high"></i></span></div>
+                    <div class="underline"><i class="fas fa-exclamation-circle"></i><span>Monitor hydration</span></div>
+                </div>
+            <!-- </div> -->
+         </section>
+
+
+        <!-- =============================== Cards -->
+
+        <div id="filtering-actions">
+            <!-- nom commun ou scientifique. -->
+             <!--  (A-Z / Z-A), par prix (croissant / décroissant)  -->
+            <form>
+                <input placeholder="Search with name or scientific name" class="focus:outline-none focus:border-green-400 border-b-2 border-[#029a02] w-70">
+
+                <div>
+
+                    <select id="categories" class="focus:outline-none bg-[#029a02] text-white font-bold p-0.5">
+                        <option value="">All categories</option>
+                        <option value="Aromatic">Aromatic</option>
+                        <option value="Indoor plant">Indoor plant</option>
+                        <option value="Fruit tree">Fruit tree</option>
+                        <option value="Succulent">Succulent</option>
+                        <option value="Ornamental plant">Ornamental plant</option>
+                    </select>
+                    
+                    <select id="sort" class="focus:outline-none bg-[#029a02] text-white font-bold p-0.5">
+                        <option value="">Sort by</option>
+                        <option value="asc">Ascending price</option>
+                        <option value="desc"><i class="fas fa-arrow-down"></i>Descending price</option>
+                        <option value="a-z">A-Z</option>
+                        <option value="z-a">Z-A</option>
+                    </select>
+                </div>
+            </form>
+        </div>
+
+        <section id="plants">
+            <ul id="plants-container" class="">
+                <li class="plant-card m-1">
+                    <div class="plant-img">
+                    </div>
+                    <div class="plant-info px-1 pb-2">
+                        <p class="font-bold">Trumpet Vine</p>
+                        <p class="text-[14px] text-gray-700">Campsis radicans</p>
+                        <div class="text-[11px] font-bold">
+                            <span class="watering">Moderate</span>
+                            <span class="exposition">Full sun</span>
+                        </div>
+                        <div class="bg-[#029a02] p-0.75 rounded text-white font-bold w-fit"><span class="price">168</span> DH</div>
+                    </div>
+                </li>
+            </ul>
+
+        </section>
+
+    </main>
+
+    <footer class="bg-[#029a02] w-full h-36 font-bold text-white flex flex-col items-center justify-evenly">
+        <img src="./assets/logo-for-footer.png" alt="website logo" class="w-21.25 h-14.5">
+        <p>All rights are reserved © <span id="date"></span></p>
+    </footer>
+</body>
+</html>

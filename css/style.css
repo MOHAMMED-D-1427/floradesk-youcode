@@ -1,0 +1,101 @@
+
+@import "tailwindcss";
+
+
+/* ========================= Statistics */
+.total-value, .plants-num{
+    background: #029a02;
+    color: white;
+    font-weight: 600;
+    height: 152px;
+    width: 152px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.plants-num{
+    height: 110px;
+    width: 110px;
+}
+#statistics{
+    margin: 13px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+}
+
+/* ======================== Plants Cards*/
+#plants{
+    margin: 20px 3%;
+}
+#plants-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(214px, 1fr));
+    justify-items: center;
+    gap: 10px;
+}
+
+.plant-card{
+    width: fit-content;
+    border-radius: 5px;
+    box-shadow: 0 0 5px gray;
+    overflow: hidden;
+}
+.plant-img{
+    background-image: url("https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=600&q=80");
+    background-size: cover;
+    width: 180px;
+    height: 120px;
+}
+
+.plant-info{
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    
+}
+
+.watering{
+    border: 2px solid #2196F3;
+    border-radius: 11px;
+    padding: 0 3px;
+    color: #2196F3;
+}
+.exposition{
+    border: 2px solid #00cb2a;
+    border-radius: 11px;
+    padding: 0 3px;
+    color: #00cb2a;
+}
+
+.plant-qty{
+    background: #800080b0;
+    color: white;
+    font-weight: 700;
+    font-size: 12px;
+    width: fit-content;
+    padding: 0 7px;
+    border-radius: 21px;
+    position: absolute;
+    bottom: 8px;
+    right: 5px;
+}
+
+#filtering-actions{
+    width: fit-content;
+    margin: 0 auto;
+    border-bottom: 2px solid #029a02;
+    border-radius: 15px;
+    padding: 7px;
+    margin-bottom: 15px;
+}
+#filtering-actions form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    /* margin-bottom: 20px; */
+}
