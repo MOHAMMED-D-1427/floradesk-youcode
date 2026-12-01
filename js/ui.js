@@ -6,13 +6,13 @@ const $ = q => document.querySelector(q)
 
 const plantsContainer = $("#plants-container")
 
-async function showPlants(){
-    const plants = await getPlants()
+async function showPlants(plants){
+    // const plants = await getPlants()
     plantsContainer.innerHTML = ""
 
     plantsContainer.innerHTML = plants.map(p => `
         <li class="plant-card m-1 relative">
-            <span class="critical-stock">${p.quantity < 6 ? 'Critical stock':""}</span>
+            ${p.quantity < 6 ? '<span class="critical-stock"> Critical stock</span>':""}
             <img src="${p.image}" class="w-48.5 h-42.75 object-cover"/>
             <div class="plant-info px-1 pb-2 relative">
                 <p class="font-bold w-45.5">${p.name}</p>
