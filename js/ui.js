@@ -8,6 +8,10 @@ const plantsContainer = $("#plants-container")
 
 async function showPlants(plants){
     // const plants = await getPlants()
+    if(plants.length == 0){
+        plantsContainer.innerHTML = "<div class='py-5 text-gray-700 font-bold'>No plant found <i class='fa-solid fa-plant-wilt text-[20px]'></i></div>"
+        return ;
+    } 
     plantsContainer.innerHTML = ""
 
     plantsContainer.innerHTML = plants.map(p => `
