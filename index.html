@@ -11,21 +11,14 @@
     <title>FloraDesk - Home</title>
 </head>
 <body class="bg-[#ededed]">
-    <header class="bg-[#ededede8] border-b-2 border-[#029a02]  px-[3%] fixed w-full top-0 z-10">
-        <!-- <div>Flora Desk</div> -->
+    <header class="bg-[#ededede8] border-b-2 border-[#029a02] px-[3%] flex justify-between items-center fixed w-full top-0 z-10">
          <img src="./assets/logo.png" alt="website logo" class="w-21.25 h-14.5">
-      
+        <button id="show-add-popup" class="bg-[#029a02] h-fit px-1.5 py-0.5 rounded text-white font-bold hover:opacity-80 active:opacity-100 cursor-pointer">
+            Add plant <i class="fas fa-plus-circle"></i>
+        </button>
     </header>
     <!-- ============ -->
-<!-- "id": "plt-117",
-      "name": "Trumpet Vine",
-      "scientificName": "Campsis radicans",
-      "category": "Ornamental plant",
-      "exposition": "Full sun",
-      "watering": "Moderate",
-      "quantity": 19,
-      "price": 168,
-      "image" -->
+
     <main class="mt-20">
         <!-- ============================ Statistics -->
 
@@ -54,6 +47,76 @@
                 <span class="text-[12px] block">Total Inventory Value</span>
             </div>
         </div>
+        <!-- ==================== -->
+         <div id="add-popup" class=" bg-[#0000005e] w-full h-full fixed top-0 z-11 hidden items-center">
+            <form class="mx-auto w-88.75 rounded-2xl border border-gray-200 bg-white p-4 shadow-lg h-fit">
+                <h2 class="mb-6 text-xl font-bold text-[#029a02]">Add a plant</h2>
+                
+                <div class="grid gap-5 grid-cols-2">
+                
+                    <div class="flex flex-col gap-2 col-span-2">
+                        <label for="p-name" class="text-sm font-medium text-gray-700">Name</label>
+                        <input type="text" id="p-name" placeholder="Ornamental plant" class="rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 placeholder-gray-400 outline-none transition focus:border-[#029a02] focus:ring-2 focus:ring-[#029a02]/25">
+                        <span id="name-error" class="text-red-800 text-sm hidden"></span>
+                    </div>
+                
+                    <div class="flex flex-col gap-2">
+                        <label for="p-category" class="text-sm font-medium text-gray-700">Category</label>
+                        <select id="p-category" class="rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 outline-none transition focus:border-[#029a02] focus:ring-2 focus:ring-[#029a02]/25">
+                            <option value="Aromatic">Aromatic</option>
+                            <option value="Indoor plant">Indoor plant</option>
+                            <option value="Fruit tree">Fruit tree</option>
+                            <option value="Succulent">Succulent</option>
+                            <option value="Ornamental plant">Ornamental plant</option>
+                        </select>
+                    </div>
+                
+                    <div class="flex flex-col gap-2">
+                    <label for="p-exposition" class="text-sm font-medium text-gray-700">Exposition</label>
+                    <select id="p-exposition" class="rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 outline-none transition focus:border-[#029a02] focus:ring-2 focus:ring-[#029a02]/25">
+                        <option value="Full sun">Full sun</option>
+                        <option value="Partial shade">Partial shade</option>
+                        <option value="Indirect light">Indirect light</option>
+                        <option value="Shade">Shade</option>
+                    </select>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label for="p-quantity" class="text-sm font-medium text-gray-700">Quantity</label>
+                        <input id="p-quantity" placeholder="19" class="rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 placeholder-gray-400 outline-none transition focus:border-[#029a02] focus:ring-2 focus:ring-[#029a02]/25">
+                        <span id="qty-error" class="text-red-800 text-sm hidden"></span>
+                    </div>
+                
+                    <div class="flex flex-col gap-2">
+                        <label for="p-price" class="text-sm font-medium text-gray-700">Price (DH)</label>
+                        <input id="p-price" placeholder="168" class="rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 placeholder-gray-400 outline-none transition focus:border-[#029a02] focus:ring-2 focus:ring-[#029a02]/25">
+                        <span id="price-error" class="text-red-800 text-sm hidden"></span>
+                    </div>
+                
+                    <div class="flex flex-col gap-2 md:col-span-2">
+                        <label for="p-image" class="text-sm font-medium text-gray-700">Image (URL)</label>
+                        <input type="url" id="p-image" placeholder="https://..." class="rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 placeholder-gray-400 outline-none transition focus:border-[#029a02] focus:ring-2 focus:ring-[#029a02]/25">
+                    </div>
+                
+                </div>
+                
+                <div class="mt-8 flex justify-end gap-3">
+                    <button class="cancel cursor-pointer rounded-lg border border-[#029a02] bg-white h-fit px-2 py-1 font-semibold text-[#029a02] transition hover:bg-[#029a02]/10 active:scale-95">
+                        Cancel</button>
+                    <button id="add" class="cursor-pointer rounded-lg bg-[#029a02] h-fit px-2 py-1 font-semibold text-white transition hover:bg-[#027a02] active:scale-95"
+                    >Add</button>
+                </div>
+            </form>
+         </div>
+
+
+      <!-- ====================== -->
+      
+      <div>
+        <form>
+            <input >
+        </form>
+      </div>
         <!-- ============================ Weather Forcast -->
          <section class="bg-[#029a02] h-50 w-full text-white flex flex-col justify-around items-center my-5">
             <input placeholder="Search a city" class="focus:outline-none focus:border-green-400 border-b-2 border-white w-50">
@@ -70,8 +133,7 @@
         <!-- =============================== Cards -->
 
         <div id="filtering-actions">
-            <!-- nom commun ou scientifique. -->
-             <!--  (A-Z / Z-A), par prix (croissant / décroissant)  -->
+
             <form>
                 <input placeholder="Search with name or scientific name" class="focus:outline-none focus:border-green-400 border-b-2 border-[#029a02] w-70">
 

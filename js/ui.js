@@ -9,11 +9,10 @@ const plantsContainer = $("#plants-container")
 async function showPlants(){
     const plants = await getPlants()
     plantsContainer.innerHTML = ""
-    //     object-fit: cover;
-    // height: 171px;
-    // width: 194px;
+
     plantsContainer.innerHTML = plants.map(p => `
-        <li class="plant-card m-1">
+        <li class="plant-card m-1 relative">
+            <span class="critical-stock">${p.quantity < 6 ? 'Critical stock':""}</span>
             <img src="${p.image}" class="w-48.5 h-42.75 object-cover"/>
             <div class="plant-info px-1 pb-2 relative">
                 <p class="font-bold w-45.5">${p.name}</p>
@@ -27,9 +26,24 @@ async function showPlants(){
             </div>
         </li>
         `).join("");
-window.scrollTo(50, 30000)
 
 }
+
+// ===================================== Show Hide Add Popup
+const showAddPopup = $("#show-add-popup");
+const addPopup = $("#add-popup");
+
+showAddPopup.addEventListener("click", (e)=>{
+    addPopup.classList.remove("hidden")
+    addPopup.classList.add("flex")
+})
+document.addEventListener("click", (e)=>{
+    if(e.target.matches("#add-popup") || e.target.matches(".cancel")){
+        e.preventDefault()
+        addPopup.classList.add("hidden");
+        addPopup.classList.remove("flex");
+    }
+})
 
 // =============== 
 const date = new Date()

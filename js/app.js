@@ -4,7 +4,6 @@ import { showPlants } from "./ui.js";
 
 
 
-
 showPlants()
 
 getPlants()
