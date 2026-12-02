@@ -54,7 +54,7 @@ function validateField(field, value){
 
 export function validation(){
     form.addEventListener("input", (e)=>{
-        const field = e.target.id 
+        const field = e.target.id
         const value = e.target.value
         validateField(field, value)
     })
