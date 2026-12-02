@@ -1,4 +1,3 @@
-import { getPlants } from "./api.js";
 
 
 const $ = q => document.querySelector(q)
@@ -35,17 +34,20 @@ async function showPlants(plants){
 
 // ===================================== Show Hide Add Popup
 const showAddPopup = $("#show-add-popup");
-const addPopup = $("#add-popup");
+const addForm = $("#add-form-popup");
+const form = $("#add-form");
 
-showAddPopup.addEventListener("click", (e)=>{
-    addPopup.classList.remove("hidden")
-    addPopup.classList.add("flex")
+
+showAddPopup.addEventListener("click", ()=>{
+    addForm.classList.remove("hidden")
+    addForm.classList.add("flex")
 })
 document.addEventListener("click", (e)=>{
-    if(e.target.matches("#add-popup") || e.target.matches(".cancel")){
+    if(e.target.matches("#add-form-popup") || e.target.matches(".cancel")){
         e.preventDefault()
-        addPopup.classList.add("hidden");
-        addPopup.classList.remove("flex");
+        addForm.classList.add("hidden");
+        addForm.classList.remove("flex");
+        form.reset();
     }
 })
 
