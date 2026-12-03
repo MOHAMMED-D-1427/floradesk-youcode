@@ -5,9 +5,11 @@ const $ = q => document.querySelector(q)
 
 
 const plantsContainer = $("#plants-container")
+const inventoryValue = $("#inventory");
+const totalPlants = $("#total-plants")
+const globalQty = $("#gb-qty")
 
 async function showPlants(plants){
-    // const plants = await getPlants()
     if(plants.length == 0){
         plantsContainer.innerHTML = "<div class='py-5 text-gray-700 font-bold'>No plant found <i class='fa-solid fa-plant-wilt text-[20px]'></i></div>"
         return ;
@@ -32,7 +34,17 @@ async function showPlants(plants){
             </div>
         </li>
         `).join("");
-
+    // ==================================== KPIs
+    const calcInventory = plants.reduce((sum, p)=>{
+        return sum += Number(p.price)
+    }, 0)
+    const gbQty = plants.reduce((sum, p)=>{
+        return sum += Number(p.quantity)
+    }, 0)
+    inventoryValue.textContent = calcInventory;
+    globalQty.textContent = gbQty;
+    totalPlants.textContent = plants.length;
+    
 }
 
 // ===================================== Show Hide Add Popup

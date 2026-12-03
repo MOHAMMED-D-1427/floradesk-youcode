@@ -342,8 +342,17 @@
   .gap-10 {
     gap: calc(var(--spacing) * 10);
   }
+  .gap-12 {
+    gap: calc(var(--spacing) * 12);
+  }
+  .gap-12\.5 {
+    gap: calc(var(--spacing) * 12.5);
+  }
   .gap-14 {
     gap: calc(var(--spacing) * 14);
+  }
+  .gap-\[50px\] {
+    gap: 50px;
   }
   .self-start {
     align-self: flex-start;
@@ -430,6 +439,9 @@
   }
   .py-5 {
     padding-block: calc(var(--spacing) * 5);
+  }
+  .py-\[20px\] {
+    padding-block: 20px;
   }
   .pb-2 {
     padding-bottom: calc(var(--spacing) * 2);
