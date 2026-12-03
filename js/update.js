@@ -95,24 +95,26 @@ export function modifyValidation(){
     })
 }
 
-mForm.addEventListener("submit", (e)=>{
-    console.log("From M")
-    e.preventDefault();
-     if(validateModifyField("p-name", newPlant.name) &&
-        validateModifyField("p-price", newPlant.price) &&
-            validateModifyField("p-quantity", newPlant.quantity)){
-        if(newPlant.image == ''){
-            newPlant.image = "../assets/plant.png"
-        }
-        // const id = mForm.dataset.id;
-        let data = JSON.parse(localStorage.getItem("plants"));
-        const updated = data.map(p => p.id == newPlant.id ? newPlant : p);
-        console.log(updated.slice(0,10));
-        localStorage.setItem("plants", JSON.stringify(updated))
-        showPlants(updated);
+export function modifyPlant(){
 
-        modifyFormPopup.classList.add("hidden");
-        modifyFormPopup.classList.remove("flex");
-        mForm.reset();
-     }
-})
+    mForm.addEventListener("submit", (e)=>{
+        console.log("From M")
+        e.preventDefault();
+        if(validateModifyField("p-name", newPlant.name) &&
+            validateModifyField("p-price", newPlant.price) &&
+                validateModifyField("p-quantity", newPlant.quantity)){
+            if(newPlant.image == ''){
+                newPlant.image = "../assets/plant.png"
+            }
+            // const id = mForm.dataset.id;
+            let data = JSON.parse(localStorage.getItem("plants"));
+            const updated = data.map(p => p.id == newPlant.id ? newPlant : p);
+            console.log(updated.slice(0,10));
+            localStorage.setItem("plants", JSON.stringify(updated))
+
+            modifyFormPopup.classList.add("hidden");
+            modifyFormPopup.classList.remove("flex");
+            mForm.reset();
+        }
+    })
+}
