@@ -1,3 +1,4 @@
+import { requestCityWeather } from "../services/meteo.js";
 
 
 const $ = q => document.querySelector(q)
@@ -52,38 +53,56 @@ document.addEventListener("click", (e)=>{
         form.reset();
     }
 })
-// // ===================================== Show Hide Modify Popup
-// // const showModifyPopup = $("#modify-icon");
+// // ===================================== Fill datalist
+const moroccanCities = [
+  "Agadir", "Aït Melloul", "Al Hoceima", "Assilah", "Azemmour", "Azrou",
+  "Beni Mellal", "Ben Guerir", "Berkane", "Berrechid", "Boujdour", "Bouznika",
+  "Casablanca", "Chefchaouen", "Dakhla", "El Aioun", "El Hajeb", "El Jadida",
+  "Errachidia", "Essaouira", "Fès", "Figuig", "Fnideq", "Guelmim", "Guercif",
+  "Ifrane", "Inezgane", "Kasba Tadla", "Kénitra", "Khemisset", "Khénifra",
+  "Khouribga", "Ksar El Kebir", "Laâyoune", "Larache", "Marrakesh", "Martil",
+  "Mdiq", "Meknès", "Midelt", "Mohammedia", "Nador", "Ouarzazate", "Oued Zem",
+  "Oujda", "Ouazzane", "Rabat", "Safi", "Salé", "Sefrou", "Settat",
+  "Sidi Bennour", "Sidi Ifni", "Sidi Kacem", "Sidi Slimane", "Skhirat",
+  "Smara", "Souk El Arbaa", "Tan-Tan", "Tangier", "Taourirt", "Taroudant",
+  "Tarfaya", "Taza", "Temara", "Tétouan", "Tiflet", "Tinghir", "Tiznit",
+  "Youssoufia", "Zagora"
+];
 
-// const modifyFormPopup = $("#modify-form-popup");
-// const mForm = $("#modify-form");
+const list = document.getElementById("cities");
+moroccanCities.forEach(city => {
+    const option = document.createElement("option");
+    option.value = city;
+    list.appendChild(option);
+});
+
+// // =============================== Set weather info
+document.addEventListener("click", async (e)=>{
+    if(!e.target.closest("#refresh")) return;
+    const cityValue = $("#search-city").value;
+
+    if(cityValue.trim() == "") return;
+    const city = $("#city")
+    const temperature = $("#temp")
+    const wind = $("#wind")
+
+    const weather = await requestCityWeather(cityValue)
+
+    if(!weather){
+        $("#not-found").innerHTML = 'City not found <i class="fas fa-ban"></i>'
+        return ;
+    }else{
+        $("#not-found").textContent = ""
+    }
+
+    wind.textContent = weather.current.wind_speed_10m
+    temperature.textContent = weather.current.temperature_2m
+    city.textContent = cityValue[0].toUpperCase()+cityValue.slice(1,)
+
+});
 
 
-// document.addEventListener("click", (e)=>{ 
-//     if(e.target.closest(".modify-icon")){
-//         modifyFormPopup.classList.remove("hidden");
-//         modifyFormPopup.classList.add("flex");
-//         const id = e.target.closest(".modify-icon").dataset.id
-//         // console.log(id)
-//         let data = JSON.parse(localStorage.getItem("plants"));
-//         const plant = data.find(p => p.id == id);
-//         mForm.querySelector("#p-name").value = plant.name;
-//         mForm.querySelector("#p-quantity").value = plant.quantity;
-//         mForm.querySelector("#p-price").value = plant.price;
-//         mForm.querySelector("#p-image").value = plant.image;
-//         mForm.dataset.id = id;
-        
-//     }
-// })
-// document.addEventListener("click", (e)=>{
-//     if(e.target.matches("#modify-form-popup") || e.target.matches(".cancel")){
-//         e.preventDefault()
-//         modifyFormPopup.classList.add("hidden");
-//         modifyFormPopup.classList.remove("flex");
-//         mForm.reset();
-//     }
-// })
-// // =============== 
+// // ===============================
 
 const date = new Date()
 $("#date").textContent = date.getFullYear()

@@ -1,3 +1,4 @@
+import { requestCityWeather } from "../services/meteo.js";
 import { getPlants } from "./api.js";
 import { deletePlant } from "./delete.js";
 import { filterPlants } from "./filter.js";
@@ -23,7 +24,7 @@ modifyValidation()
 modifyPlant()
 
 deletePlant()
-
+// requestCityWeather()
 
 
 

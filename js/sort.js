@@ -22,6 +22,12 @@ export function sortPlants(){
             case "asc":
                 filtered = [...data].sort((a,b) => a.price - b.price);
                 break
+            case "desc-qty":
+                filtered = [...data].sort((a,b) => b.quantity - a.quantity);
+                break
+            case "asc-qty":
+                filtered = [...data].sort((a,b) => a.quantity - b.quantity);
+                break
             case "a-z":
                 filtered = [...data].sort((a,b) => a.name.localeCompare(b.name));
                 break
