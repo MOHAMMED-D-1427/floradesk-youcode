@@ -1,3 +1,4 @@
+import { requestCityWeather } from "../services/meteo.js";
 
 
 const $ = q => document.querySelector(q)
@@ -52,38 +53,114 @@ document.addEventListener("click", (e)=>{
         form.reset();
     }
 })
-// // ===================================== Show Hide Modify Popup
-// // const showModifyPopup = $("#modify-icon");
+// // ===================================== Fill datalist
+const moroccanCities = [
+  "Agadir", "Aït Melloul", "Al Hoceima", "Assilah", "Azemmour", "Azrou",
+  "Beni Mellal", "Ben Guerir", "Berkane", "Berrechid", "Boujdour", "Bouznika",
+  "Casablanca", "Chefchaouen", "Dakhla", "El Aioun", "El Hajeb", "El Jadida",
+  "Errachidia", "Essaouira", "Fès", "Figuig", "Fnideq", "Guelmim", "Guercif",
+  "Ifrane", "Inezgane", "Kasba Tadla", "Kénitra", "Khemisset", "Khénifra",
+  "Khouribga", "Ksar El Kebir", "Laâyoune", "Larache", "Marrakesh", "Martil",
+  "Mdiq", "Meknès", "Midelt", "Mohammedia", "Nador", "Ouarzazate", "Oued Zem",
+  "Oujda", "Ouazzane", "Rabat", "Safi", "Salé", "Sefrou", "Settat",
+  "Sidi Bennour", "Sidi Ifni", "Sidi Kacem", "Sidi Slimane", "Skhirat",
+  "Smara", "Souk El Arbaa", "Tan-Tan", "Tangier", "Taourirt", "Taroudant",
+  "Tarfaya", "Taza", "Temara", "Tétouan", "Tiflet", "Tinghir", "Tiznit",
+  "Youssoufia", "Zagora"
+];
 
-// const modifyFormPopup = $("#modify-form-popup");
-// const mForm = $("#modify-form");
+const list = document.getElementById("cities");
+moroccanCities.forEach(city => {
+    const option = document.createElement("option");
+    option.value = city;
+    list.appendChild(option);
+});
+
+// // =============================== Set weather info
+const weatherStatus = {
+  0: "Clear sky",
+  1: "Mainly clear",
+  2: "Partly cloudy",
+  3: "Overcast",
+  45: "Fog",
+  48: "Freezing fog",
+  51: "Light drizzle",
+  53: "Moderate drizzle",
+  55: "Heavy drizzle",
+  56: "Light freezing drizzle",
+  57: "Heavy freezing drizzle",
+  61: "Light rain",
+  63: "Moderate rain",
+  65: "Heavy rain",
+  66: "Light freezing rain",
+  67: "Heavy freezing rain",
+  71: "Light snow",
+  73: "Moderate snow",
+  75: "Heavy snow",
+  77: "Snow grains",
+  80: "Light rain showers",
+  81: "Moderate rain showers",
+  82: "Violent rain showers",
+  85: "Light snow showers",
+  86: "Heavy snow showers",
+  95: "Thunderstorm",
+  96: "Thunderstorm with light hail",
+  99: "Thunderstorm with heavy hail"
+};
+const getPlantStatus = (code)=>{
+    if(code >= 85) return '<i class="fa-solid fa-cloud-bolt"></i>'+weatherStatus[code];                   
+    if(code >= 71 && code <= 77) return '<i class="fa-solid fa-cloud-showers-heavy"></i>'+weatherStatus[code]; 
+    if(code >= 45) return '<i class="fa-solid fa-cloud-rain"></i>'+weatherStatus[code];
+    // if() return '<i class="fas fa-sun"></i>'+weatherStatus[code];
+    if(temp >= 27 || code <= 3) return '<i class="fas fa-sun"></i>'+weatherStatus[code];
+  return "";                                                
+}
+
+const getPlantTip = (code, temp)=>{
+  if(code >= 85) return "Bring plants indoors";                   
+  if(code >= 71 && code <= 77) return "Cover the plants"; 
+  if(code >= 45) return "Skip watering today";
+  if(temp >= 27 || code <= 3) return "You need watering";
+  return "";                                                   
+}
+
+const city = $("#city")
+const temperature = $("#temp")
+const wind = $("#wind")
+const status = $("#status")
+const tip = $("#tip")
+
+document.addEventListener("click", async (e)=>{
+    if(!e.target.closest("#refresh")) return;
+    const cityValue = $("#search-city").value;
+
+    if(cityValue.trim() == "") return;
+
+    const weather = await requestCityWeather(cityValue)
+
+    if(!weather){
+        $("#not-found").innerHTML = 'City not found <i class="fas fa-ban"></i>'
+        return ;
+    }else{
+        $("#not-found").textContent = ""
+    }
+
+    const statusCode = weather.current.weather_code
+    const temp = weather.current.temperature_2m
+    wind.textContent = weather.current.wind_speed_10m
+    temperature.textContent = temp;
+    console.log(getPlantStatus(statusCode))
+    console.log(getPlantTip(statusCode, temp))
+    status.innerHTML = getPlantStatus(statusCode);
+    tip.textContent = getPlantTip(statusCode, temp);
 
 
-// document.addEventListener("click", (e)=>{ 
-//     if(e.target.closest(".modify-icon")){
-//         modifyFormPopup.classList.remove("hidden");
-//         modifyFormPopup.classList.add("flex");
-//         const id = e.target.closest(".modify-icon").dataset.id
-//         // console.log(id)
-//         let data = JSON.parse(localStorage.getItem("plants"));
-//         const plant = data.find(p => p.id == id);
-//         mForm.querySelector("#p-name").value = plant.name;
-//         mForm.querySelector("#p-quantity").value = plant.quantity;
-//         mForm.querySelector("#p-price").value = plant.price;
-//         mForm.querySelector("#p-image").value = plant.image;
-//         mForm.dataset.id = id;
-        
-//     }
-// })
-// document.addEventListener("click", (e)=>{
-//     if(e.target.matches("#modify-form-popup") || e.target.matches(".cancel")){
-//         e.preventDefault()
-//         modifyFormPopup.classList.add("hidden");
-//         modifyFormPopup.classList.remove("flex");
-//         mForm.reset();
-//     }
-// })
-// // =============== 
+    city.textContent = cityValue[0].toUpperCase()+cityValue.slice(1,)
+
+});
+
+
+// // ===============================
 
 const date = new Date()
 $("#date").textContent = date.getFullYear()
