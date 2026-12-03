@@ -179,6 +179,66 @@
                 </div>
             </form>
          </div>
+    <!-- ==================== Modify FORM-->
+         <div id="modify-form-popup" class=" bg-[#0000005e] w-full h-full fixed top-0 z-11 hidden items-center">
+            <form id="modify-form" data-id="" class="mx-auto w-88.75 rounded-2xl border border-gray-200 bg-white p-4 shadow-lg h-fit">
+                <h2 class="mb-6 text-xl font-bold text-[#029a02]">Modify a plant</h2>
+                
+                <div class="grid gap-5 grid-cols-2">
+                    <div class="flex flex-col gap-2 col-span-2">
+                        <label for="p-name" class="text-sm font-medium text-gray-700">Name</label>
+                        <input type="text" id="p-name" placeholder="Ornamental plant" class="rounded border border-gray-300 bg-white py2.5 px-4 text-gray-900 placeholder-gray-400 outline-none transition focus:border-[#029a02] focus:ring-2 focus:ring-[#029a02]/25">
+                        <span id="modify-name-error" class="text-red-800 text-sm "></span>
+                    </div>
+                
+                    <div class="flex flex-col gap-2">
+                        <label for="p-category" class="text-sm font-medium text-gray-700">Category</label>
+                        <select id="p-category" class="rounded border border-gray-300 bg-white py2.5 px-4 text-gray-900 outline-none transition focus:border-[#029a02] focus:ring-2 focus:ring-[#029a02]/25">
+                            <option value="Aromatic">Aromatic</option>
+                            <option value="Indoor plant">Indoor plant</option>
+                            <option value="Fruit tree">Fruit tree</option>
+                            <option value="Succulent">Succulent</option>
+                            <option value="Ornamental plant">Ornamental plant</option>
+                        </select>
+                    </div>
+                
+                    <div class="flex flex-col gap-2">
+                    <label for="p-exposition" class="text-sm font-medium text-gray-700">Exposition</label>
+                    <select id="p-exposition" class="rounded border border-gray-300 bg-white py2.5 px-4 text-gray-900 outline-none transition focus:border-[#029a02] focus:ring-2 focus:ring-[#029a02]/25">
+                        <option value="Full sun">Full sun</option>
+                        <option value="Partial shade">Partial shade</option>
+                        <option value="Indirect light">Indirect light</option>
+                        <option value="Shade">Shade</option>
+                    </select>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label for="p-quantity" class="text-sm font-medium text-gray-700">Quantity</label>
+                        <input id="p-quantity" placeholder="19" class="rounded border border-gray-300 bg-white py2.5 px-4 text-gray-900 placeholder-gray-400 outline-none transition focus:border-[#029a02] focus:ring-2 focus:ring-[#029a02]/25">
+                        <span id="modify-qty-error" class="text-red-800 text-sm "></span>
+                    </div>
+                
+                    <div class="flex flex-col gap-2">
+                        <label for="p-price" class="text-sm font-medium text-gray-700">Price (DH)</label>
+                        <input id="p-price" placeholder="168" class="rounded border border-gray-300 bg-white py2.5 px-4 text-gray-900 placeholder-gray-400 outline-none transition focus:border-[#029a02] focus:ring-2 focus:ring-[#029a02]/25">
+                        <span id="modify-price-error" class="text-red-800 text-sm "></span>
+                    </div>
+                
+                    <div class="flex flex-col gap-2 md:col-span-2">
+                        <label for="p-image" class="text-sm font-medium text-gray-700">Image URL (Optional)</label>
+                        <input id="p-image" placeholder="https://..." class="rounded border border-gray-300 bg-white py2.5 px-4 text-gray-900 placeholder-gray-400 outline-none transition focus:border-[#029a02] focus:ring-2 focus:ring-[#029a02]/25">
+                    </div>
+                
+                </div>
+                
+                <div class="mt-8 flex justify-end gap-3">
+                    <button class="cancel cursor-pointer rounded border border-[#029a02] bg-white h-fit px-2 py-1 font-semibold text-[#029a02] transition hover:bg-[#029a02]/10 active:scale-95">
+                        Cancel</button>
+                    <button type="submit"  class="cursor-pointer rounded bg-[#029a02] h-fit px-2 py-1 font-semibold text-white transition hover:bg-[#027a02] active:scale-95"
+                    >Modify</button>
+                </div>
+            </form>
+         </div>
 
 
     <footer class="bg-[#029a02] w-full h-36 font-bold text-white flex flex-col items-center justify-evenly">
