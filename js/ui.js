@@ -17,6 +17,7 @@ async function showPlants(plants){
         <li class="plant-card m-1 relative">
             ${p.quantity < 6 ? '<span class="critical-stock"> Critical stock</span>':""}
             <span data-id="${p.id}" class="modify-icon"><i class="fas fa-pen"></i></span>
+            <span data-id="${p.id}" class="delete-icon"><i class="fas fa-trash"></i></span>
             <img src="${p.image}" class="w-48.5 h-42.75 object-cover"/>
             <div class="plant-info px-1 pb-2 relative">
                 <p class="font-bold w-45.5">${p.name}</p>

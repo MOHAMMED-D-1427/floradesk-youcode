@@ -21,12 +21,9 @@
     --text-sm--line-height: calc(1.25 / 0.875);
     --text-xl: 1.25rem;
     --text-xl--line-height: calc(1.75 / 1.25);
-    --text-2xl: 1.5rem;
-    --text-2xl--line-height: calc(2 / 1.5);
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
-    --radius-lg: 0.5rem;
     --radius-2xl: 1rem;
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -610,20 +607,29 @@
   background: #ffffffb3;
   position: absolute;
 }
-.modify-icon {
+.modify-icon, .delete-icon {
   display: block;
+  color: whitesmoke;
   width: 20px;
   height: 20px;
-  background: #0058ffa3;
-  border: 2px solid #0074ff;
   border-radius: 50%;
   font-size: 12px;
   position: absolute;
-  right: 5px;
   top: 5px;
+  padding: 1px;
   cursor: pointer;
 }
-.modify-icon:hover {
+.modify-icon {
+  background: #0058ffa3;
+  border: 1px solid #0074ff;
+  right: 5px;
+}
+.delete-icon {
+  background: #ff0000a3;
+  border: 1px solid #e90303;
+  right: 27px;
+}
+.modify-icon:hover, .delete-icon:hover {
   opacity: 0.7;
 }
 @property --tw-border-style {
