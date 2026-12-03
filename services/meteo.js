@@ -23,7 +23,7 @@ async function cityToCoordinates(city) {
 
 async function requestCityWeatherFromPosition(latitude, longitude) {
     try {
-        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation`)
+        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation,weather_code`)
 
         if (!res.ok)
             throw new Error(`HTTP error! Status: ${res.status}`);
