@@ -1,3 +1,5 @@
+import { showPlants } from "./ui";
+
 const $ = q => document.querySelector(q)
 
 // ===================================== Show Hide Modify Popup
@@ -109,6 +111,7 @@ export function modifyPlant(){
             const updated = data.map(p => p.id == newPlant.id ? newPlant : p);
             console.log(updated.slice(0,10));
             localStorage.setItem("plants", JSON.stringify(updated))
+            showPlants(updated)
 
             modifyFormPopup.classList.add("hidden");
             modifyFormPopup.classList.remove("flex");
