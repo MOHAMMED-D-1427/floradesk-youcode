@@ -1,5 +1,3 @@
-import { requestCityWeather } from "../services/meteo.js";
-
 
 const $ = q => document.querySelector(q)
 
