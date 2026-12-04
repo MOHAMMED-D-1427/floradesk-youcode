@@ -8,8 +8,6 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
-    --color-red-600: oklch(57.7% 0.245 27.325);
-    --color-red-700: oklch(50.5% 0.213 27.518);
     --color-red-800: oklch(44.4% 0.177 26.899);
     --color-green-400: oklch(79.2% 0.209 151.711);
     --color-gray-200: oklch(92.8% 0.006 264.531);
@@ -191,17 +189,11 @@
   .top-0 {
     top: 0px;
   }
-  .right-0 {
-    right: 0px;
-  }
   .z-10 {
     z-index: 10;
   }
   .z-11 {
     z-index: 11;
-  }
-  .z-20 {
-    z-index: 20;
   }
   .col-span-2 {
     grid-column: span 2 / span 2;
@@ -209,8 +201,11 @@
   .m-1 {
     margin: var(--spacing);
   }
-  .m-3 {
-    margin: calc(var(--spacing) * 3);
+  .m-2 {
+    margin: calc(var(--spacing) * 2);
+  }
+  .m-2\.5 {
+    margin: calc(var(--spacing) * 2.5);
   }
   .mx-auto {
     margin-inline: auto;
@@ -221,17 +216,11 @@
   .-mt-3 {
     margin-top: calc(var(--spacing) * -3);
   }
-  .-mt-5 {
-    margin-top: calc(var(--spacing) * -5);
-  }
   .mt-8 {
     margin-top: calc(var(--spacing) * 8);
   }
   .mt-20 {
     margin-top: calc(var(--spacing) * 20);
-  }
-  .mb-2 {
-    margin-bottom: calc(var(--spacing) * 2);
   }
   .mb-3 {
     margin-bottom: calc(var(--spacing) * 3);
@@ -265,9 +254,6 @@
   }
   .h-14\.5 {
     height: calc(var(--spacing) * 14.5);
-  }
-  .h-20 {
-    height: calc(var(--spacing) * 20);
   }
   .h-36 {
     height: calc(var(--spacing) * 36);
@@ -329,9 +315,6 @@
   .w-88\.75 {
     width: calc(var(--spacing) * 88.75);
   }
-  .w-\[253px\] {
-    width: 253px;
-  }
   .w-fit {
     width: fit-content;
   }
@@ -380,12 +363,6 @@
   .justify-evenly {
     justify-content: space-evenly;
   }
-  .gap-1 {
-    gap: var(--spacing);
-  }
-  .gap-1\.5 {
-    gap: calc(var(--spacing) * 1.5);
-  }
   .gap-2 {
     gap: calc(var(--spacing) * 2);
   }
@@ -417,10 +394,6 @@
     border-style: var(--tw-border-style);
     border-width: 1px;
   }
-  .border-2 {
-    border-style: var(--tw-border-style);
-    border-width: 2px;
-  }
   .border-b-2 {
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 2px;
@@ -434,9 +407,6 @@
   .border-gray-300 {
     border-color: var(--color-gray-300);
   }
-  .border-red-700 {
-    border-color: var(--color-red-700);
-  }
   .border-white {
     border-color: var(--color-white);
   }
@@ -446,17 +416,11 @@
   .bg-\[\#029a02\] {
     background-color: #029a02;
   }
-  .bg-\[\#150062\] {
-    background-color: #150062;
-  }
   .bg-\[\#ededed\] {
     background-color: #ededed;
   }
   .bg-\[\#ededede8\] {
     background-color: #ededede8;
-  }
-  .bg-\[\#ff000052\] {
-    background-color: #ff000052;
   }
   .bg-white {
     background-color: var(--color-white);
@@ -472,12 +436,6 @@
   }
   .p-0\.75 {
     padding: calc(var(--spacing) * 0.75);
-  }
-  .p-1 {
-    padding: var(--spacing);
-  }
-  .p-1\.5 {
-    padding: calc(var(--spacing) * 1.5);
   }
   .p-4 {
     padding: calc(var(--spacing) * 4);
@@ -559,17 +517,11 @@
   .text-\[\#bbbbbb\] {
     color: #bbbbbb;
   }
-  .text-\[\#ff0000f5\] {
-    color: #ff0000f5;
-  }
   .text-gray-700 {
     color: var(--color-gray-700);
   }
   .text-gray-900 {
     color: var(--color-gray-900);
-  }
-  .text-red-600 {
-    color: var(--color-red-600);
   }
   .text-red-800 {
     color: var(--color-red-800);
@@ -619,9 +571,6 @@
     .hover\:opacity-80:hover {
       opacity: 80%;
     }
-    .hover\:opacity-85:hover {
-      opacity: 85%;
-    }
   }
   .focus\:border-\[\#029a02\]:focus {
     border-color: #029a02;
@@ -654,6 +603,23 @@
   }
   .active\:opacity-100:active {
     opacity: 100%;
+  }
+  @media (width < 545px) {
+    .max-\[545px\]\:flex-col {
+      flex-direction: column;
+    }
+    .max-\[545px\]\:items-baseline {
+      align-items: baseline;
+    }
+    .max-\[545px\]\:gap-6\.25 {
+      gap: calc(var(--spacing) * 6.25);
+    }
+    .max-\[545px\]\:gap-\[25px\] {
+      gap: 25px;
+    }
+    .max-\[545px\]\:text-\[38px\] {
+      font-size: 38px;
+    }
   }
   @media (width >= 48rem) {
     .md\:col-span-2 {
@@ -782,6 +748,23 @@
 }
 .modify-icon:hover, .delete-icon:hover {
   opacity: 0.7;
+}
+@media (max-width: 545px) {
+  #statistics {
+    flex-direction: column;
+    margin-left: 3%;
+    align-items: unset;
+  }
+  .total-value {
+    position: absolute;
+    left: 127px;
+    top: 146px;
+  }
+  #filter-sort {
+    width: fit-content;
+    margin: 0 auto;
+    display: contents;
+  }
 }
 @property --tw-rotate-x {
   syntax: "*";

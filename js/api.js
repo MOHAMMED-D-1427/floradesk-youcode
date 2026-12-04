@@ -7,7 +7,7 @@ async function getPlants(){
     if(data.length != 0) return data
 
     try{
-        const res = await fetch("../data/plants.json");
+        const res = await fetch("data/plants.json");
         if(!res) throw new Error("Error")
 
         data = await res.json()
