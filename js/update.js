@@ -1,11 +1,9 @@
-import { showPlants } from "./ui.js";
-
 const $ = q => document.querySelector(q)
 
 // ===================================== Show Hide Modify Popup
 let newPlant = {id: `plt-${Date.now()}` ,name: "", quantity: 0, price: 0, 
     category: "Aromatic", exposition: "Full sun", scientificName: "Calendula officinalis",
-      watering: "Moderate", image: "../assets/plant.png"}
+      watering: "Moderate", image: "assets/plant.png"}
 
 const modifyFormPopup = $("#modify-form-popup");
 const mForm = $("#modify-form");
@@ -104,7 +102,7 @@ export function modifyPlant(){
             validateModifyField("p-price", newPlant.price) &&
                 validateModifyField("p-quantity", newPlant.quantity)){
             if(newPlant.image == ''){
-                newPlant.image = "../assets/plant.png"
+                newPlant.image = "assets/plant.png"
             }
             // const id = mForm.dataset.id;
             let data = JSON.parse(localStorage.getItem("plants"));
