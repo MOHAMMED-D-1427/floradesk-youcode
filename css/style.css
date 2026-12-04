@@ -138,4 +138,27 @@
 }
 
 
+/* ================================== Media Queries */
+
+@media(max-width: 545px){
+    #statistics{
+        flex-direction: column;
+        margin-left: 3%;
+        align-items: unset;
+    }
+    .total-value{
+        position: absolute;
+        left: 127px;
+        top: 146px;
+    }
+    #filter-sort{
+        width: fit-content;
+        margin: 0 auto;
+        display: contents;
+    }
+}
+
+
+
+
 
