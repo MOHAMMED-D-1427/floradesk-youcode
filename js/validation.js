@@ -12,12 +12,12 @@ const addForm = $("#add-form-popup");
 
 let newPlant = {id: `plt-${Date.now()}` ,name: "", quantity: 0, price: 0, 
     category: "Aromatic", exposition: "Full sun", scientificName: "Calendula officinalis",
-      watering: "Moderate", image: "../assets/plant.png"}
+      watering: "Moderate", image: "assets/plant.png"}
 
 function resetPlantObj(){
     newPlant = {id: `plt-${Date.now()}` ,name: "", quantity: 0, price: 0, 
         category: "Aromatic", exposition: "Full sun", scientificName: "Calendula officinalis",
-        watering: "Moderate", image: "../assets/plant.png"}
+        watering: "Moderate", image: "assets/plant.png"}
 }
 
 const qtyError = $("#qty-error");
@@ -102,7 +102,7 @@ form.addEventListener("submit", (e)=>{
         validateField("p-price", newPlant.price) &&
             validateField("p-quantity", newPlant.quantity)){
         if(newPlant.image == ''){
-            newPlant.image = "../assets/plant.png"
+            newPlant.image = "assets/plant.png"
         }
         let data = JSON.parse(localStorage.getItem("plants"));
         localStorage.setItem("plants", JSON.stringify([newPlant, ...data]))
