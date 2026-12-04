@@ -1,4 +1,4 @@
-import { showPlants } from "./ui";
+import { showPlants } from "./ui.js";
 
 const $ = q => document.querySelector(q)
 
