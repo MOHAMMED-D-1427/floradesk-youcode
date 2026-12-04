@@ -23,8 +23,9 @@ modifyValidation()
 
 modifyPlant()
 
-deletePlant()
-// requestCityWeather()
+deletePlant();
+
+requestCityWeather("safi")
 
 
 

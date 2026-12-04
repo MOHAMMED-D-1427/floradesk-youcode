@@ -16,8 +16,14 @@
         <button id="show-add-popup" class="bg-[#029a02] h-fit px-1.5 py-0.5 rounded text-white font-bold hover:opacity-80 active:opacity-100 cursor-pointer">
             Add plant <i class="fas fa-plus-circle"></i>
         </button>
+       
     </header>
     <!-- ============ -->
+     
+    <!-- ================== Loeading Icon ======================== -->
+     <div id="loading" class="backdrop-brightness-35 fixed top-0 hidden justify-center z-11 w-full h-full ">
+        <img src="assets/rain-loading.svg" class="w-16.75" alt="Loading">
+     </div>
 
     <main class="mt-20">
         <!-- ============================ Statistics -->
@@ -52,8 +58,9 @@
          <section class="bg-[#029a02] w-full text-white flex flex-col gap-12.5 py-5 justify-around items-center my-5">
             <div>
                 <input id="search-city" list="cities" placeholder="Search a city" class="focus:outline-none focus:border-green-400 border-b-2 border-white w-50">
-                <i id="refresh" class="fa-solid fa-rotate hover:opacity-80 active:scale-110 active:opacity-100 cursor-pointer"></i>
-                <span id="not-found" class="block font-bold text-[14px] text-[#bbbbbb]"></span>
+                <img id="refresh" src="/assets/rotate.svg" class="h-5 w-5 hover:opacity-80 active:scale-110 active:opacity-100 cursor-pointer inline" alt="">
+                <span id="not-found" class="block font-bold text-[14px] text-[#bbbbbb] w-63.25"></span>
+
                 <datalist id="cities">
 
                 </datalist>
@@ -61,9 +68,10 @@
 
             <!-- <div> -->
                 <div class="flex flex-col justify-around items-baseline">
-                    <div class="text-[60px] font-bold flex gap-14">
+                    <div class="font-bold flex gap-14 items-end mb-3">
                         <div>
-                            <span id="city">Safi</span>
+                            <span id="city" class="text-[60px]">Safi</span>
+                            <span id="country" class="-mt-5 block">Morocco</span>
                         </div>
                         <div class="text-[25px]">
                             <div ><span id="temp">23</span><i class="fas fa-temperature-high"></i></div>
@@ -251,15 +259,7 @@
                 </div>
             </form>
          </div>
-    <!-- ====================  DELETE Confirmation -->
-     <div>
-        <div><i class="fas fa-exclamation"></i>Do you wanna delete this plant?</div>
-        <div id="to-delete">Lemon</div>
-        <div>
-            <button id="delete">Delete</button>
-            <button id="cancel">Cancel</button>
-        </div>
-     </div>
+   
     
 
 

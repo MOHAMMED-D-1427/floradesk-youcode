@@ -1,25 +1,51 @@
 const $ = q => document.querySelector(q)
 
+const loading = $("#loading")
+
+const city = $("#city");
+const country = $("#country");
+
+const temperature = $("#temp")
+const wind = $("#wind")
+const status = $("#status")
+const tip = $("#tip")
 
 async function cityToCoordinates(city) {
     try {
+        loading.classList.remove("hidden")
+        loading.classList.add("flex")
+
         const res = await fetch(encodeURI(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1`));
-
-        if (!res.ok)
-            throw new Error(`HTTP error! Status: ${res.status}`);
-
-        const data = await res.json();
-
-        if(!data.results){
-            return false
+        // const res = await fetch("https://httpbin.org/status/500");
+        console.log(res.status)
+        if(res.status >= 500){
+            console.log(res)
+            $("#not-found").innerHTML = 'The service is temporarily unavailable. Please try again in a few minutes ';
+            return false;
         }
-        // console.log("Undefind City: ", !data.results)
-
+        
+        
+        if (!res.ok) throw new Error(`HTTP error! Status: ${res.status}`);
+        
+        const data = await res.json();
+        
+        if(!data.results){
+            $("#not-found").innerHTML = 'City not found <i class="fas fa-ban"></i>';
+            return false;
+        }else{
+            $("#not-found").textContent = ""
+        }
 
         return data.results[0];
 
-    } catch(error) {
-        console.log(error);
+    } catch(err) {
+        if(err instanceof TypeError){
+            $("#not-found").innerHTML = 'Network connection problem. Check your internet and try again.';
+            loading.classList.add("hidden")
+            loading.classList.remove("flex")
+            throw new Error("Network Connection")
+        }
+        throw err;
     }
 
 }
@@ -41,15 +67,21 @@ async function requestCityWeatherFromPosition(latitude, longitude) {
 
 export async function requestCityWeather(city) {
     const cityPosition = await cityToCoordinates(city);
-
+    console.log("cityPosition: ",cityPosition)
     if(!cityPosition){
-        showWeatherInfo(false, city);
+        // ---------------------------  loading
+        loading.classList.add("hidden")
+        loading.classList.remove("flex")
         return ;
     }
+
     const cityWeather = await requestCityWeatherFromPosition(cityPosition.latitude, cityPosition.longitude);
-    showWeatherInfo(cityWeather, city);
-    // console.log(cityWeather)
-    // return cityWeather;
+    
+    showWeatherInfo(cityWeather, cityPosition.name, cityPosition.country);
+
+    // ---------------------------  loading
+    loading.classList.add("hidden")
+    loading.classList.remove("flex")
 }
 
 // // =============================== Set weather info
@@ -93,29 +125,16 @@ const getPlantStatus = (code)=>{
 }
 
 const getPlantTip = (code, temp)=>{
-  if(code >= 85) return "Bring plants indoors";                   
-  if(code >= 71 && code <= 77) return "Cover the plants"; 
-  if(code >= 45) return "Skip watering today";
-  if(temp >= 27 || code <= 3) return "You need watering";
+    if(code >= 85) return "Bring plants indoors";                   
+    if(code >= 71 && code <= 77) return "Cover the plants"; 
+    if(code >= 45) return "Skip watering today";
+    if(temp >= 27 || code <= 3) return "You need watering";
   return "";                                                   
 }
 
-const city = $("#city")
-const temperature = $("#temp")
-const wind = $("#wind")
-const status = $("#status")
-const tip = $("#tip")
 
-
-function showWeatherInfo(weather, cityName){
-    if(!weather){
-        $("#not-found").innerHTML = 'City not found <i class="fas fa-ban"></i>'
-        console.log(weather)
-        return ;
-    }else{
-        console.log(weather)
-        $("#not-found").textContent = ""
-    }
+function showWeatherInfo(weather, cityName, countryName){
+    
 
     const statusCode = weather.current.weather_code
     const temp = weather.current.temperature_2m
@@ -127,7 +146,8 @@ function showWeatherInfo(weather, cityName){
     tip.textContent = getPlantTip(statusCode, temp);
     
     
-    city.textContent = cityName[0].toUpperCase()+cityName.slice(1,)
+    city.textContent = cityName
+    country.textContent = countryName
 }
 
 document.addEventListener("click", async (e)=>{
