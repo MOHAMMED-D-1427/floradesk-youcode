@@ -3,7 +3,7 @@
 A web app for managing plants and monitoring weather forecast to take care with plants.
 
 🔗 **Try it here:** [Live demo](https://mohammed-d-1427.github.io/floradesk-youcode)
-
+🖼️ **Screenshot:** ![A screen shot of the website](assets/Screenshot.png)
 
 ## About
 
