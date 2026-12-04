@@ -1,8 +1,9 @@
 
 
-let data = JSON.parse(localStorage.getItem("plants")) || []
 
 async function getPlants(){
+    let data = JSON.parse(localStorage.getItem("plants")) || [];
+
     if(data.length != 0) return data
 
     try{
